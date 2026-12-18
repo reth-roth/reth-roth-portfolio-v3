@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Connects to Python FastAPI backend (/api/contact)
-  const API_BASE = window.PORTFOLIO_API_URL || "http://localhost:8000";
+  const API_BASE =
+    window.PORTFOLIO_API_URL || "https://reth-roth-portfolio-v3-api.onrender.com";
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   const submitBtn = document.getElementById("submitBtn");
@@ -50,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
         form.reset();
       } catch {
         status.classList.add("error");
-        status.textContent = "Backend unreachable. Please email rethroth21@gmail.com directly.";
+        status.textContent =
+          "Backend unreachable. Please email rethroth21@gmail.com directly.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send Message";
